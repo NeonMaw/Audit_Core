@@ -1,4 +1,4 @@
-# ⚡ Audit_Core v2.0
+# ⚡ Audit_Core v2.1
 
 > **High-Performance Hardware & System Topology Auditor**  
 > *Developed by [Neon Maw LLC](https://github.com/NeonMaw) — Systems Architecture & Localized Engines.*
@@ -9,7 +9,8 @@
 
 ## 🚀 Features
 
-- **Non-Elevated Active Power Profile Detection:** Safely extracts active Windows power schemes via native Win32 APIs without requiring administrative elevation or triggering remote session CIM errors.
+- **Non-Elevated Active Power Profile Detection:** Reads active Windows power schemes directly from the Windows Registry (with projected `Win32_PowerPlan` CIM fallback) without spawning child processes or requiring administrative elevation.
+- **Parallel Projected CIM Engine:** Executes all six hardware telemetry probes concurrently via a bounded `.NET RunspacePool`, using `-Property` projection, WQL filter pushdown, and direct `MSFT_PhysicalDisk` queries (avoiding `Storage` module cold-start overhead).
 - **Firmware & BIOS Telemetry:** Reports SMBIOS versions, motherboard/firmware manufacturer, and release timestamps.
 - **CPU Topology & Virtualization:** Queries physical cores, logical thread counts, baseline/maximum clock speeds, and hardware-assisted virtualization flags.
 - **Physical Memory Accounting:** Accurately measures total visible RAM, real-time memory pressure, and free headroom.
@@ -48,7 +49,7 @@ $audit.GPU | Format-Table Name, DriverVer
 
 ```text
 ==============================================================================
-  AUDIT_CORE v2.0 - SYSTEM PERFORMANCE & HARDWARE TOPOLOGY AUDIT
+  AUDIT_CORE v2.1 - SYSTEM PERFORMANCE & HARDWARE TOPOLOGY AUDIT
   Neon Maw LLC // High-Efficiency Hardware Optimization & Hardening
 ==============================================================================
 [+] Active Power Profile    : Balanced
@@ -64,7 +65,7 @@ $audit.GPU | Format-Table Name, DriverVer
     -> YMTC PC41Q-1TB-B [SSD / NVMe] - 953.9 GB (OK)
     -> Sandisk Optimus 5100 500GB [SSD / NVMe] - 465.8 GB (OK)
 ------------------------------------------------------------------------------
-[+] Audit 2.0 Complete. System Profile Evaluated Successfully.
+[+] Audit 2.1 Complete. System Profile Evaluated Successfully.
 ==============================================================================
 ```
 
